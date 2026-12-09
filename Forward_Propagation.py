@@ -126,19 +126,6 @@ _, _, _, probabilities = forward_propagation(
 )
 predicted_classes = np.argmax(probabilities, axis=1)
 
-num_samples = X_train.shape[0]
-actual_classes = y_train
-
-# Run forward propagation for all training samples to get predicted classes
-_, _, _, probabilities = forward_propagation(
-    X_train,
-    weights_input_hidden,
-    biases_hidden,
-    weights_hidden_output,
-    biases_output
-)
-predicted_classes = np.argmax(probabilities, axis=1)
-
 plt.figure(figsize=(10, 5))
 
 plt.scatter(range(num_samples), actual_classes,
